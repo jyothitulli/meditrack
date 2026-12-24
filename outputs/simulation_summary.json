@@ -1,0 +1,8 @@
+{
+    "sampled_pairs": 200,
+    "mean_baseline_stockout_prob": 0.9716,
+    "mean_surge_stockout_prob": 0.9997,
+    "mean_compound_stockout_prob": 0.9997,
+    "pct_pairs_high_risk_baseline": 96.0,
+    "pct_pairs_high_risk_compound": 100.0
+}

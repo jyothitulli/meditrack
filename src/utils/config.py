@@ -28,9 +28,23 @@ CONFUSION_MATRIX_PATH = OUTPUTS_DIR / "confusion_matrix.png"
 BENCHMARK_RESULTS_PATH = OUTPUTS_DIR / "model_benchmark.json"
 BENCHMARK_REPORT_PATH = OUTPUTS_DIR / "model_benchmark_report.txt"
 CALIBRATION_CURVE_PATH = OUTPUTS_DIR / "calibration_curve.png"
+CALIBRATION_RESULTS_PATH = OUTPUTS_DIR / "calibration_results.json"
+THRESHOLD_RESULTS_PATH = OUTPUTS_DIR / "threshold_optimization.json"
+THRESHOLD_PLOT_PATH = OUTPUTS_DIR / "threshold_tradeoff.png"
 ROC_COMPARISON_PATH = OUTPUTS_DIR / "roc_comparison.png"
 PR_COMPARISON_PATH = OUTPUTS_DIR / "pr_comparison.png"
 REBALANCING_SUGGESTIONS_PATH = OUTPUTS_DIR / "rebalancing_suggestions.json"
+SIMULATION_SUMMARY_PATH = OUTPUTS_DIR / "simulation_summary.json"
+ALERT_HISTORY_PATH = OUTPUTS_DIR / "alert_history.json"
+
+# Operational Defaults (100% Milestone)
+DEFAULT_LEAD_TIME_DAYS = 14
+DEFAULT_REVIEW_PERIOD_DAYS = 30
+DEFAULT_SERVICE_LEVEL_Z = 1.65  # 95% cycle service level
+MAX_DISPLAY_DAYS_OF_STOCK = 365.0  # Cap runaway days when monthly demand is zero
+DATASET_DISTRICTS_COUNT = 16
+DATASET_FACILITIES_COUNT = 1091
+DATASET_PRODUCTS_COUNT = 36
 
 # Reproducibility
 RANDOM_SEED = 42

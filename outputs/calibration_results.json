@@ -1,0 +1,22 @@
+{
+    "train_samples": 249555,
+    "val_samples": 88172,
+    "test_samples": 92406,
+    "uncalibrated": {
+        "brier_score": 0.20335,
+        "ece": 0.283018
+    },
+    "sigmoid": {
+        "brier_score": 0.112718,
+        "ece": 0.018717
+    },
+    "isotonic": {
+        "brier_score": 0.112545,
+        "ece": 0.016752
+    },
+    "best_method": "Isotonic Regression",
+    "best_brier": 0.112545,
+    "best_ece": 0.016752,
+    "brier_improvement_pct": 44.65,
+    "ece_improvement_pct": 94.08
+}

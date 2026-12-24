@@ -21,6 +21,7 @@ from src.utils.config import (
     MODEL_SAVE_PATH,
     CALIBRATED_MODEL_PATH,
     CALIBRATION_CURVE_PATH,
+    CALIBRATION_RESULTS_PATH,
     FEATURE_COLUMNS,
     TARGET_COLUMN,
     RANDOM_SEED
@@ -164,13 +165,22 @@ def run_probability_calibration(
     print(f"[CALIBRATE] Reliability diagram saved to: {CALIBRATION_CURVE_PATH}")
     
     results = {
-        "uncalibrated": {"brier_score": brier_uncal, "ece": ece_uncal},
-        "sigmoid": {"brier_score": brier_sig, "ece": ece_sig},
-        "isotonic": {"brier_score": brier_iso, "ece": ece_iso},
+        "train_samples": int(len(X_train)),
+        "val_samples": int(len(X_val)),
+        "test_samples": int(len(X_test)),
+        "uncalibrated": {"brier_score": round(brier_uncal, 6), "ece": round(ece_uncal, 6)},
+        "sigmoid": {"brier_score": round(brier_sig, 6), "ece": round(ece_sig, 6)},
+        "isotonic": {"brier_score": round(brier_iso, 6), "ece": round(ece_iso, 6)},
         "best_method": best_method,
-        "best_brier": best_brier,
-        "best_ece": best_ece
+        "best_brier": round(best_brier, 6),
+        "best_ece": round(best_ece, 6),
+        "brier_improvement_pct": round(100.0 * (brier_uncal - best_brier) / max(brier_uncal, 1e-9), 2),
+        "ece_improvement_pct": round(100.0 * (ece_uncal - best_ece) / max(ece_uncal, 1e-9), 2),
     }
+    CALIBRATION_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(CALIBRATION_RESULTS_PATH, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=4)
+    print(f"[CALIBRATE] Calibration metrics saved to: {CALIBRATION_RESULTS_PATH}")
     return results
 
 
